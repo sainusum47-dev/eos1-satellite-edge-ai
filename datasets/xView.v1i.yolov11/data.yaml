@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 16
+names: ['Cement Mixer', 'Construction Site', 'Container Crane', 'Crane Truck', 'Dump Truck', 'Engineering Vehicle', 'Excavator', 'Front loader-Bulldozer', 'Ground Grader', 'Haul Truck', 'Mobile Crane', 'Pickup Truck', 'Reach Stacker', 'Scraper-Tractor', 'Straddle Carrier', 'Tower crane']
+
+roboflow:
+  workspace: university-college-london-uzluz
+  project: xview-4aivt
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/university-college-london-uzluz/xview-4aivt/dataset/1
