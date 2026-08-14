@@ -12,7 +12,7 @@ __pycache__/
 
 
 # ============================================================
-# IDE
+# IDE / EDITOR
 # ============================================================
 
 .vscode/
@@ -41,6 +41,9 @@ Thumbs.db
 data/
 datasets/
 
+# Dataset archives
+*.zip
+
 
 # ============================================================
 # GENERATED AI OUTPUTS
@@ -62,9 +65,14 @@ src/ground_station/mission_log.txt
 
 
 # ============================================================
-# GENERATED TEMPORARY FILES
+# GENERATED SATELLITE SERVER FILES
 # ============================================================
 
 satellite/received_frames/
-# Duplicate YOLO model
+
+
+# ============================================================
+# DUPLICATE MODEL
+# ============================================================
+
 src/yolo11n.pt
