@@ -1,28 +1,70 @@
-# Virtual Environments
+# ============================================================
+# PYTHON
+# ============================================================
+
 venv/
 env/
 ENV/
 
-# Python Bytecode & Cache
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Streamlit Local Settings
-.streamlit/secrets.toml
 
-# IDE & Editor Settings
+# ============================================================
+# IDE
+# ============================================================
+
 .vscode/
 .idea/
 
-# OS System Files
+
+# ============================================================
+# STREAMLIT
+# ============================================================
+
+.streamlit/secrets.toml
+
+
+# ============================================================
+# OPERATING SYSTEM
+# ============================================================
+
 .DS_Store
 Thumbs.db
 
-# Large datasets
+
+# ============================================================
+# LARGE DATASETS
+# ============================================================
+
 data/
 datasets/
 
-# Generated AI outputs
+
+# ============================================================
+# GENERATED AI OUTPUTS
+# ============================================================
+
 runs/
+src/runs/
+
 compressed/
+src/compressed/
+
+
+# ============================================================
+# GENERATED GROUND STATION FILES
+# ============================================================
+
+src/ground_station/received_images/
+src/ground_station/mission_log.txt
+
+
+# ============================================================
+# GENERATED TEMPORARY FILES
+# ============================================================
+
+satellite/received_frames/
+# Duplicate YOLO model
+src/yolo11n.pt
