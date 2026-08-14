@@ -18,3 +18,11 @@ __pycache__/
 # OS System Files
 .DS_Store
 Thumbs.db
+
+# Large datasets
+data/
+datasets/
+
+# Generated AI outputs
+runs/
+compressed/
