@@ -15,6 +15,181 @@ LOG_FILE = os.path.join(
 
 
 # =====================================================
+# Log Mission
+# =====================================================
+
+def log_mission(mission_data):
+    """
+    Saves one completed EOS-1 mission to mission_log.txt.
+
+    Accepts the dictionary returned by the satellite
+    autonomous mission API.
+    """
+
+    os.makedirs(BASE_DIR, exist_ok=True)
+
+    timestamp = mission_data.get(
+        "timestamp",
+        "N/A"
+    )
+
+    satellite = mission_data.get(
+        "satellite",
+        "EOS-1"
+    )
+
+    mission = mission_data.get(
+        "mission",
+        "Autonomous Earth Observation"
+    )
+
+    selected_frame = mission_data.get(
+        "selected_frame",
+        "N/A"
+    )
+
+    scene = mission_data.get(
+        "scene",
+        "Unknown"
+    )
+
+    scene_confidence = mission_data.get(
+        "scene_confidence",
+        0
+    )
+
+    detections = mission_data.get(
+        "detections",
+        []
+    )
+
+    priority = mission_data.get(
+        "priority",
+        "UNKNOWN"
+    )
+
+    priority_score = mission_data.get(
+        "priority_score",
+        0
+    )
+
+    decision = mission_data.get(
+        "decision",
+        "UNKNOWN"
+    )
+
+    original_size = mission_data.get(
+        "original_size_kb",
+        0
+    )
+
+    compressed_size = mission_data.get(
+        "compressed_size_kb",
+        0
+    )
+
+    data_reduction = mission_data.get(
+        "data_reduction_percent",
+        0
+    )
+
+    transmission_status = mission_data.get(
+        "transmission_status",
+        "UNKNOWN"
+    )
+
+    latency = mission_data.get(
+        "latency_ms",
+        0
+    )
+
+
+    # -------------------------------------------------
+    # Convert detections to readable text
+    # -------------------------------------------------
+
+    if isinstance(detections, list):
+
+        detection_names = []
+
+        for detection in detections:
+
+            if isinstance(detection, dict):
+
+                name = detection.get(
+                    "class",
+                    "Unknown"
+                )
+
+                confidence = detection.get(
+                    "confidence",
+                    0
+                )
+
+                detection_names.append(
+                    f"{name} ({confidence:.2f}%)"
+                )
+
+            else:
+
+                detection_names.append(
+                    str(detection)
+                )
+
+        detection_text = (
+            ", ".join(detection_names)
+            if detection_names
+            else "None"
+        )
+
+    else:
+
+        detection_text = str(detections)
+
+
+    # -------------------------------------------------
+    # Create mission log entry
+    # -------------------------------------------------
+
+    log_entry = f"""
+========================================
+Timestamp: {timestamp}
+Satellite: {satellite}
+Mission: {mission}
+Selected Frame: {selected_frame}
+Scene: {scene}
+Scene Confidence: {scene_confidence}%
+Detections: {detection_text}
+Priority: {priority}
+Priority Score: {priority_score}
+Decision: {decision}
+Original Size: {original_size} KB
+Compressed Size: {compressed_size} KB
+Data Reduction: {data_reduction}%
+Transmission Status: {transmission_status}
+Processing Latency: {latency} ms
+========================================
+"""
+
+
+    # -------------------------------------------------
+    # Save to mission_log.txt
+    # -------------------------------------------------
+
+    with open(
+        LOG_FILE,
+        "a",
+        encoding="utf-8"
+    ) as file:
+
+        file.write(log_entry)
+
+    print(
+        f"[MISSION LOG] Mission recorded: {selected_frame}"
+    )
+
+
+# =====================================================
 # Read Mission Log
 # =====================================================
 
@@ -26,7 +201,11 @@ def read_missions():
 
         return []
 
-    with open(LOG_FILE, "r") as file:
+    with open(
+        LOG_FILE,
+        "r",
+        encoding="utf-8"
+    ) as file:
 
         content = file.read()
 
@@ -48,7 +227,10 @@ def read_missions():
             if ":" not in line:
                 continue
 
-            key, value = line.split(":", 1)
+            key, value = line.split(
+                ":",
+                1
+            )
 
             mission[key.strip()] = value.strip()
 
@@ -58,12 +240,15 @@ def read_missions():
 
 
 # =====================================================
-# Extract Size
+# Extract Numeric Size
 # =====================================================
 
 def get_size(mission, key):
 
-    value = mission.get(key, "0")
+    value = mission.get(
+        key,
+        "0"
+    )
 
     match = re.search(
         r"([0-9]+(?:\.[0-9]+)?)",
@@ -72,7 +257,9 @@ def get_size(mission, key):
 
     if match:
 
-        return float(match.group(1))
+        return float(
+            match.group(1)
+        )
 
     return 0.0
 
@@ -126,28 +313,34 @@ def calculate_statistics(missions):
 
             discarded += 1
 
-        if status == "SUCCESS":
+        if (
+            "SUCCESS" in status
+            or "COMPLETE" in status
+        ):
 
             successful += 1
 
 
     # -------------------------------------------------
-    # Data reduction
+    # Calculate data reduction
     # -------------------------------------------------
 
     if original_data > 0:
 
         data_saved = (
-            original_data - transmitted_data
+            original_data -
+            transmitted_data
         )
 
         reduction = (
-            data_saved / original_data
+            data_saved /
+            original_data
         ) * 100
 
     else:
 
         data_saved = 0.0
+
         reduction = 0.0
 
 
@@ -169,9 +362,11 @@ def calculate_statistics(missions):
 
 def display_statistics(stats):
 
-    print("\n========================================")
+    print()
+    print("========================================")
     print("      SATELLITE MISSION STATISTICS")
-    print("========================================\n")
+    print("========================================")
+    print()
 
     print(
         f"Images Processed    : "
@@ -215,7 +410,8 @@ def display_statistics(stats):
         f"{stats['reduction']:.2f}%"
     )
 
-    print("\n========================================")
+    print()
+    print("========================================")
 
 
 # =====================================================

@@ -11,3 +11,39 @@ Data Reduction       : 31.67%
 Decision             : TRANSMIT IMAGE
 Transmission Status  : SUCCESS
 ========================================
+
+========================================
+Timestamp: 2026-08-15 05:40:00 UTC
+Satellite: EOS-1
+Mission: Autonomous Earth Observation
+Selected Frame: AnnualCrop_1005.jpg
+Scene: PermanentCrop
+Scene Confidence: 82.54%
+Detections: None
+Priority: MEDIUM
+Priority Score: 30
+Decision: DISCARD IMAGE
+Original Size: 3.06 KB
+Compressed Size: 0.0 KB
+Data Reduction: 100.0%
+Transmission Status: NOT TRANSMITTED
+Processing Latency: 5191.72 ms
+========================================
+
+========================================
+Timestamp: 2026-08-15 06:32:39 UTC
+Satellite: EOS-1
+Mission: Autonomous Earth Observation
+Selected Frame: AnnualCrop_1005.jpg
+Scene: PermanentCrop
+Scene Confidence: 82.54%
+Detections: None
+Priority: MEDIUM
+Priority Score: 30
+Decision: DISCARD IMAGE
+Original Size: 3.06 KB
+Compressed Size: 0.0 KB
+Data Reduction: 100.0%
+Transmission Status: NOT TRANSMITTED
+Processing Latency: 5703.93 ms
+========================================

@@ -1,42 +1,35 @@
-HIGH_PRIORITY_SCENES = [
-    "Residential",
-    "Industrial",
-    "Highway"
-]
+HIGH_PRIORITY_SCENES = ["Highway", "Industrial", "Residential", "River", "SeaLake"]
 
-MEDIUM_PRIORITY_SCENES = [
-    "River",
-    "AnnualCrop",
-    "PermanentCrop"
-]
+def calculate_priority(scene, confidence, detections=None):
+    """
+    Calculates numerical priority score (0-100) and priority level (HIGH, MEDIUM, LOW).
+    Accepts scene, confidence, and optional detections list.
+    """
+    if detections is None:
+        detections = []
 
-LOW_PRIORITY_SCENES = [
-    "Forest",
-    "Pasture",
-    "HerbaceousVegetation",
-    "SeaLake"
-]
+    score = 30  # Base score for general terrain
 
-
-def calculate_priority(scene, detections):
-
-    score = 0
-
-    # Scene contribution
+    # Boost score for high-priority terrain types
     if scene in HIGH_PRIORITY_SCENES:
-        score += 60
-    elif scene in MEDIUM_PRIORITY_SCENES:
         score += 30
-    else:
-        score += 10
 
-    # Object contribution
-    score += len(detections) * 20
+    # Boost score based on classification confidence
+    score += int(float(confidence) * 20)
 
-    # Updated thresholds
-    if score >= 60:
-        return "HIGH", score
-    elif score >= 30:
-        return "MEDIUM", score
+    # Boost score if targets/objects were detected by YOLO
+    if detections:
+        score += 20
+
+    # Cap maximum score at 100
+    score = min(score, 100)
+
+    # Determine priority category
+    if score >= 75:
+        priority_level = "HIGH"
+    elif score >= 45:
+        priority_level = "MEDIUM"
     else:
-        return "LOW", score
+        priority_level = "LOW"
+
+    return priority_level, score
